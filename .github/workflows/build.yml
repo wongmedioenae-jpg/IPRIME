@@ -19,9 +19,9 @@ jobs:
           distribution: 'temurin'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
-      - name: Build APK
+        - name: Build APK
         working-directory: IPRIME
-                run: |
+        run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           echo "android.useAndroidX=true" >> gradle.properties
           gradle assembleDebug --stacktrace
